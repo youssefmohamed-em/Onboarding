@@ -1,0 +1,31 @@
+  <h1 class="text text-center">Select Your onboarding Type </h1>
+  <p class="Text text-center fs-5">Choose the verification process that matches your entity type and region</p>
+  <div class="container">
+
+    <label >All Region</label>
+    <select class="form-select form-select-lg mb-3" aria-label="Large select example"[(ngModel)]="selectType" >
+      <option selected value="">All Region</option>
+      <option *ngFor="let c of country" [value]="c.name">{{ c.name }}</option>
+    </select>
+  </div>
+
+
+<div class="row g-1">
+    <div class="col-12 col-md-4 col-sm-6" *ngFor="let card of cards |cardfilter:selectType">
+  <div class="container">
+    <div class="card" style=" cursor: pointer;" [routerLink]="['/onboarding',card.route]">
+    <div class="card-body ">
+      <div class="d-flex align-items-center  gap-4 ">
+        <img [src]="card.img" alt="" class="avatar">
+        <h5 class="card-title">{{card.type}}- {{card.name}}</h5>
+      </div>
+      <h6 class="card-subtitle mb-2 text-body-secondary">Individual person{{card.invadual}}</h6>
+      <p class="card-text">{{card.description}}</p>
+  <button class="btn-acent w-100" [routerLink] = "['/onboarding',card.route]">Start Verivation</button>
+    </div>
+</div>
+</div>
+
+
+  </div>
+</div>

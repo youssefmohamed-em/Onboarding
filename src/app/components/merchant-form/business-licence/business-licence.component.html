@@ -1,0 +1,35 @@
+<div class="row">
+    <form [formGroup]="form" (ngSubmit)="handlesubmit(form)">
+<div class="card  me-5 d-flex">
+   <div class="card-body">
+<div class="card-title">
+<h5>Business Licence</h5></div>
+ <div class="row mb-4 g-3">
+ <div class="form-group col-md-6 col-sm-12">
+    <label class="label"> Business Licence </label>
+      <input type="file" class="form-control" id="inputGroupFile03" aria-describedby="inputGroupFileAddon03" aria-label="Upload" >
+ </div>
+ <div class="form-group col-md-6 col-sm-12">
+    <label class="label">Licence Expiry Date </label>
+    <input type="date" class="form-control" formControlName="licence">
+    <div *ngIf="form.get('licence')?.touched&&form.get('licence')?.invalid">
+        <small *ngIf="form.get('licence')?.errors?.['required']" class="text-danger"> Date Is Required</small>
+    </div>
+ </div>
+ </div>
+ <div class="form-action d-flex justify-content-end gap-3 flex-wrap mt-4">
+
+    <button class="btn btn-secondary" type="button" (click)="goback()"  >Back</button>
+    <button class="btn  w-md-auto ms-auto" type="submit" >Continue</button>  
+</div>
+   </div>
+
+</div>
+
+
+    </form>
+</div>
+
+<p-toast></p-toast>
+
+<router-outlet></router-outlet>

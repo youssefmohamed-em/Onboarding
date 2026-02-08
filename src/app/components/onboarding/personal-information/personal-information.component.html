@@ -1,0 +1,126 @@
+<div class="row min-vh-100">
+  
+  <form [formGroup]="form" (ngSubmit)="handlesubmit(form)">
+
+  
+  
+  <div class="card min-vh-100 me-5 d-flex">
+    <div class="card-body">
+      <h5 class="card-title ">Personal Information </h5>
+      
+      
+      
+      <div class="row g-3 mb-4">
+        <div class="form-group col-md-6 col-sm-12">
+          <label class="label">First Name</label>
+          <input type="text" class="form-control" placeholder="First Name" aria-label="First Name" formControlName="firstN">
+          <div *ngIf="form.get('firstN')?.touched&& form.get('firstN')?.invalid " class="text-danger mt-1">
+            <small *ngIf="form.get('firstN')?.errors?.['required']">First Name Is Required</small>
+            <small *ngIf="form.get('firstN')?.errors?.['minlength']">First Name Must Be At Least 3 Characters</small>
+            <small *ngIf="form.get('firstN')?.errors?.['maxlength']">First Name Is Must Be At Most 20 Characters </small>
+          </div>
+        </div>
+
+        <div class="form-group col-md-6 col-sm-12">
+           <label class="label">Mid Name</label>
+          <input type="text" class="form-control" placeholder="Mid Name" aria-label="Mid Name"formControlName="midN">
+          <div *ngIf="form.get('midN')?.touched&& form.get('midN')?.invalid" class="text-danger">
+            <small *ngIf="form.get('midN')?.errors?.['required']">Mid Name Is Required</small>
+            <small *ngIf="form.get('midN')?.errors?.['minlength']">Mid Name  Must At least 3 Characters</small>
+            <small *ngIf="form.get('midN')?.errors?.['maxlength']">Mid Name  Must At Most 20 Characters</small>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="form-group col-md-6 col-sm-12">
+           <label class="label">Last Name</label>
+
+          <input type="text" class="form-control" placeholder="Last Name" aria-label="First Name"formControlName="lastN">
+          <div *ngIf="form.get('lastN')?.touched&&form.get('lastN')?.invalid" >
+            <small *ngIf="form.get('lastN')?.errors?.['required']" class="text-danger">The Last Name Is Required !</small>
+            <small *ngIf="form.get('lastN')?.errors?.['minlength']" class="text-warning">The Last Name Must At Least 3 Characters!!</small>
+            <small *ngIf="form.get('lastN')?.errors?.['maxlength']" class="text-warning">The Last Name Must At most 20 Characters!!</small>
+          </div>
+        </div>
+
+        <div class="form-group col-md-6 col-sm-12">
+           <label class="label">Date Of Birth</label>
+
+          <input type="date" class="form-control"formControlName="DOB">
+          <div *ngIf="form.get('DOB')?.touched&&form.get('DOB')?.invalid" >
+            <small *ngIf="form.get('DOB')?.errors?.['required']" class="text-danger">Please Enter Your Date of birth !!</small>
+
+          </div>
+        </div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="form-group col-md-6 col-sm-12">
+           <label class="label">Place Of Birth</label>
+
+          <input type="text" class="form-control" placeholder="Place Of Birth" aria-label="First Name"formControlName="placeOfBirth">
+          <div *ngIf="form.get('placeOfBirth')?.touched&&form.get('placeOfBirth')?.invalid" >
+            <small *ngIf="form.get('placeOfBirth')?.errors?.['required']" class="text-warning"> Place Of Birth Is Required !!</small>
+          </div>
+        </div>
+        <div class="form-group col-md-6 col-sm-12">
+           <label class="label">Country Of Birth</label>
+
+          <select class="form-select" aria-label="Default select example" formControlName="COB">
+            <option selected>Select country of Birth</option>
+            <option [value]=countr.id *ngFor="let countr of country">{{countr.name }}</option>
+          </select>
+          <div *ngIf="form.get('COB')?.touched&&form.get('COB')?.invalid">
+            <small *ngIf="form.get('COB')?.errors?.['required']" class="text-danger"> Please Enter Your Country Of Birth</small>
+          </div>
+        </div>
+      </div>
+        <div class="row g-3 mb-4">
+          <div class="form-group col-md-6 col-sm-12">
+           <label class="label">Nationality</label>
+            <select class="form-select" aria-label="Default select example"formControlName="nationality">
+              <option selected>Select Nationality</option>
+              <option [value]="countr.id" *ngFor="let countr of country">{{countr.name}}</option>
+            </select>
+            <div *ngIf="form.get('nationality')?.touched&&form.get('nationality')?.invalid">
+              <small *ngIf="form.get('nationality')?.errors?.['required']" class="text-danger">Please Enter Your Nationlity</small>
+            </div>
+          </div>
+          <div class="form-group col-md-6 col-sm-12">
+           <label class="label">Gender</label>
+
+            <select class="form-select" aria-label="Default select example"formControlName="gender">
+              <option selected>Select Your Gender</option>
+              <option [value]="gen.id" *ngFor="let gen of gender">{{gen.type}}</option>
+            </select>
+            <div *ngIf="form.get('gender')?.touched&&form.get('gender')?.invalid">
+              <small *ngIf="form.get('gender')?.errors?.['required']" class="text-danger"> Please Enter Your Gender </small>
+            </div>
+          </div>
+        </div>
+          <div class="row g-3 mb-4">
+            <div class="form-group col-md-6 col-sm-12">
+           <label class="label">Phone Number</label>
+              <input type="text" class="form-control" placeholder="+20XXXXXXXXXX" aria-label="Username"
+                aria-describedby="basic-addon1"formControlName="phone">
+                <div *ngIf="form.get('phone')?.touched&&form.get('phone')?.invalid">
+                  <small *ngIf="form.get('phone')?.errors?.['required']" class="text-danger"> Please Enter Your PhoneNumber!!</small>
+                  <small *ngIf="form.get('phone')?.errors?.['pattern']" class="text-warning ">Phone Must Start with Your Country Code</small>
+                </div>
+            </div>
+            <div class="form-group col-md-6 col-sm-12">
+           <label class="label">Email</label>
+              <input type="text" class="form-control" placeholder="Email Address" aria-label="Username"
+                aria-describedby="basic-addon1"formControlName="email">
+                <div *ngIf="form.get('email')?.touched&&form.get('email')?.invalid">
+                  <small *ngIf="form.get('email')?.errors?.['required']" class="text-danger"> Email Is Required !!</small>
+                  <small *ngIf="form.get('email')?.errors?.['email']" class="text-warning"> Email Is Not Valid !!</small>
+                </div>
+            </div>
+          </div>
+        </div>
+
+          <button type="submit" [disabled]="form.invalid" class="btn  w-md-auto  ms-auto"  > Continue</button>
+  </div>
+      </form>
+</div>
+        <router-outlet></router-outlet>

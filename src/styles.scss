@@ -1,0 +1,98 @@
+/* You ca::d global styles to this file, and also import other style files */
+@import 'primeicons/primeicons.css';
+
+body{
+    padding: 0;
+    margin: 0;
+    background-color: #09101e;
+
+ }
+        
+ 
+:root, .identity-theme {
+    --bg: #09101e;
+    --card: #0b1220;
+    --muted: #9AA7B2;
+    --accent: #FFD166;
+    --accent-end: #FFB84D;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-2: rgba(255, 255, 255, 0.02);
+    --glass-3: rgba(255, 255, 255, 0.06);
+    --gold-primary: #FFD166;
+    --gold-secondary: #FFB84D;
+    --gold-gradient: linear-gradient(90deg, var(--gold-primary), var(--gold-secondary));
+    --gold-text: #06101B;
+    --gold-shadow: 0 12px 32px rgba(255, 215, 0, 0.3), 0 4px 16px rgba(255, 165, 0, 0.2);
+    --gold-overlay: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    --text-primary: #E6EEF3;
+    --text-secondary: var(--muted);
+    --text-tertiary: var(--bg);
+    --text-disabled: rgba(154, 167, 178, 0.5);
+    --border-primary: rgba(255, 255, 255, 0.03);
+    --border-secondary: rgba(255, 255, 255, 0.06);
+    --border-focus: rgba(255, 209, 102, 0.5);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-lg: 20px;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 12px 40px rgba(2, 6, 23, 0.7);
+    --shadow-xl: 0 20px 60px rgba(2, 6, 23, 0.8);
+    --shadow-bright-orange: 0 8px 24px rgba(255, 209, 102, 0.12);
+    --ring: 0 0 0 3px rgba(255, 209, 102, 0.2);
+    --surface-gradient: linear-gradient(135deg, var(--glass), var(--glass-2));
+    --accent-gradient: linear-gradient(90deg, var(--accent), var(--accent-end));
+    --accent-gradient-135: linear-gradient(135deg, var(--accent), var(--accent-end));
+    --status-pending: #f59e0b;
+    --status-processing: #3b82f6;
+    --status-approved: #22c55e;
+    --status-rejected: #ef4444;
+    --status-review: #8b5cf6;
+    --risk-low: #22c55e;
+    --risk-medium: #f59e0b;
+    --risk-high: #ef4444;
+    --risk-critical: #dc2626;
+    --z-base: 1;
+    --z-sticky: 5;
+    --z-dropdown: 100;
+    --z-overlay: 1000;
+    --z-modal: 2000;
+    --z-tooltip: 3000;
+    --z-max: 10000;
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    --font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    --font-size-2xl: 24px;
+    --font-size-3xl: 30px;
+    --font-size-4xl: 36px;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 350ms ease;
+    --surface-primary: var(--card);
+    --surface-secondary: var(--bg);
+    --surface-tertiary: #071022;
+    --surface-elevated: rgba(11, 18, 32, 0.8);
+}
+    

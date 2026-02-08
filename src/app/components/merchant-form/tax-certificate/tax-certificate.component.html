@@ -1,0 +1,36 @@
+<div class="row">
+    <form  [formGroup]="form" (ngSubmit)="handlesubmit(form)">
+ <div class="card  me-5 d-flex">
+  <div class="card-body">
+    <div class="card-title">
+<h5>Tax Certificate</h5></div>
+<div class="row mb-4 g-3">
+    <div class="form-group col-md-6 col-sm-12">
+    <label for="" class="label"> Tax Certificate</label>
+              <input type="file" class="form-control" id="inputGroupFile03" aria-describedby="inputGroupFileAddon03" aria-label="Upload"  formControlName="tax">
+<div  *ngIf="form.get('tax')?.touched&& form.get('tax')?.invalid">
+    <small *ngIf="form.get('tax')?.errors?.['required']" class="text-danger">Tax Is Required!! </small>
+</div>
+    </div>
+<div class="form-group col-md-6 col-sm-12">
+<label for="" class="label">Tax Number</label>
+<input type="text " class="form-control" formControlName="number">
+<div *ngIf="form.get('number')?.touched&& form.get('number')?.invalid">
+    <small *ngIf="form.get('number')?.errors?.['required']" class="text-danger"> Tax Number Is Required</small>
+</div>
+</div>
+</div>
+<div class="form-action d-flex justify-content-end gap-3 flex-wrap mt-4">
+
+    <button class="btn btn-secondary" type="button" (click)="goback()"  >Back</button>
+    <button class="btn  w-md-auto ms-auto" type="submit" >Continue</button>  
+</div>
+  </div>
+
+ </div>
+
+    </form>
+</div>
+<p-toast></p-toast>
+
+<router-outlet></router-outlet>

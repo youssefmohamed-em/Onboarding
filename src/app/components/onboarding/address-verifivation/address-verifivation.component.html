@@ -1,0 +1,76 @@
+<div class="row min-vh-100">
+<form [formGroup]="form"(ngSubmit)="handlesubmit(form)">
+
+ <div class="card min-vh-100 me-5 d-flex">
+<div class="card-body">
+<div class="card-title">
+    <h5>
+        Address Verifivation
+    </h5>
+</div>
+<div class="row g-3 mb-4">
+    <div class="form-group col-md-6 col-sm-12">
+        <label class="label"> Address Line 1</label>
+        <input type="text" class="form-control" placeholder=""formControlName="address1">
+        <div *ngIf="form.get('address1')?.touched&& form.get('address1')?.invalid">
+            <small *ngIf="form.get('address1')?.errors?.['required']" class="text-danger"> Address Is Required</small>
+        </div>
+    </div>
+    <div class="form-group col-md-6 col-sm-12">
+        <label class="label"> Address Line 2</label>
+        <input type="text" class="form-control" placeholder=""formControlName="address2">
+        <div *ngIf="form.get('address2')?.touched&& form.get('address2')?.invalid">
+            <small *ngIf="form.get('address2')?.errors?.['required']" class="text-danger"> Address Is Required</small>
+        </div>
+ 
+    </div>
+</div>
+<div class="row g-3 mb-4">
+    
+    <div class="form-group col-md-6 col-sm-12">
+        <label class="label"> City</label>
+        <input type="text" class="form-control" placeholder="" formControlName="city">
+        <div *ngIf="form.get('city')?.touched &&form.get('city')?.invalid">
+            <small *ngIf="form.get('city')?.errors?.['required']" class="text-danger">City Is Required </small>
+        </div>
+    </div>
+    <div class="form-group col-md-6 col-sm-12">
+        <label class="label">State/Province</label>
+        <input type="text" class="form-control" placeholder="" formControlName="state">
+        <div *ngIf="form.get('state')?.touched && form.get('state')?.invalid">
+            <small *ngIf="form.get('state')?.errors?.['required']" class="text-danger"> Enter Your State/province</small>
+        </div>
+    </div>
+</div>
+<div class="row g-3 mb-4">
+       <div class="form-group col-md-6 col-sm-12">
+        <label class="label">Postal Code </label>
+        <input type="text" class="form-control" placeholder="" formControlName="postalcode">
+        <div *ngIf="form.get('postalcode')?.touched&& form.get('postalcode')?.invalid">
+            <small *ngIf="form.get('postalcode')?.errors?.['required']" class="text-danger">Postal Is Required</small>
+        </div>
+       </div>
+        <div class="form-group col-md-6 col-sm-12">
+            <label for="" class="label"> Country</label>
+            <select class="form-select" aria-label="Default select example" formControlName="country">  
+  <option selected>Select Country</option>
+  <option *ngFor="let countr of country" [value]="countr.id">{{countr.name}}</option>
+
+</select>
+        </div>
+</div>
+</div>    
+<div class="form-action d-flex justify-content-end gap-3 flex-wrap mt-4">
+
+    <button class="btn btn-secondary" type="button" (click)="goback()" >Back</button>
+    <button class="btn  w-md-auto ms-auto" type="submit">Continue</button>  
+</div>
+
+
+</div>
+
+</form>
+
+</div>
+
+<router-outlet></router-outlet>

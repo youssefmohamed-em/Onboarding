@@ -1,0 +1,52 @@
+<div class="row">
+    <form  [formGroup]="form" (ngSubmit)="handlesubmit(form)">
+  <div class="card min-vh-100 me-5 d-flex">
+    <div class="card-body">
+        <div class="card-title">
+            <h5>Bank Acount</h5></div>
+            <div class="row g-3 mb-4">
+                   <div class="form-group col-md-6 col-sm-12">
+                    <label for="" class="label">Bank Account Number</label>
+                    <input type="text" class="form-control" formControlName="BA" >
+                    <div *ngIf="form.get('BA')?.touched&& form.get('BA')?.invalid">
+                        <small *ngIf="form.get('BA')?.errors?.['required']" class="text-danger"> Business Account Is Required !!</small>
+                    </div>
+
+                   </div>
+                    <div class="form-group col-md-6 col-sm-12">
+                        <label for="" class="label">Bank Name</label>
+                        <input type="text " class="form-control" formControlName="BN">
+                        <div *ngIf="form.get('BN')?.touched&& form.get('BN')?.invalid">
+                            <small *ngIf="form.get('BN')?.errors?.['required']" class="text-danger"> Bank Number Is Required !!</small>
+                        </div>
+                    </div>
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="form-group col-md-6 col-sm-12">
+                    <label for="" class="label">Bank Branch</label>
+                    <input type="text" class="form-control" formControlName="BB">
+                    <div *ngIf="form.get('BB')?.touched&&form.get('BB')?.invalid">
+                        <small *ngIf="form.get('BB')?.errors?.['required']" class="text-danger"> Bank Branch Is Required !!</small>
+                    </div>
+                </div>
+                <div class="form-group col-md-6 col-sm-12">
+                    <label for="" class="label"> Account Holder Name </label>
+                    <input type="text" class="form-control" formControlName="Account">
+                    <div *ngIf="form.get('Account')?.touched&&form.get('Account')?.invalid">
+                        <small *ngIf="form.get('Account')?.errors?.['required']" class="text-danger">Account Is Required!! </small>
+                    </div>
+                </div>
+            </div>
+
+    </div>
+        <div class="form-action d-flex justify-content-end gap-3 flex-wrap mt-4">
+
+    <button class="btn btn-secondary" type="button" (click)="goback()" >Back</button>
+    <button class="btn  w-md-auto ms-auto" type="submit" >Continue</button>  
+</div>
+  </div>
+
+    </form>
+    <p-toast></p-toast>
+</div>
+<router-outlet></router-outlet>

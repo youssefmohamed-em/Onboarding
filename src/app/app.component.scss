@@ -1,0 +1,23 @@
+.text{
+    color: #FFD166;
+    padding: 50px;
+}
+.form-select{
+    background-color: transparent;
+    color: white;
+}
+.form-select:hover{
+    background-color: #585f66;
+    transition: 0.3s ease;
+}
+.form-select option{
+    background-color: white;
+    color: #000 ;
+}
+.form-select option :hover{
+    background-color: #585f66;
+    color: white;
+    transition: 0.3s ease;
+}
+
+

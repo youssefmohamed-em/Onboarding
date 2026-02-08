@@ -1,0 +1,53 @@
+<div class="container d-4">
+  <div class="row vh-100">
+
+    <!-- Main Content -->
+    <div class="col-12 col-md-8 order-1 order-md-2">
+      <router-outlet></router-outlet>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-12 col-md-4 order-2 order-md-1 mt-4 mt-md-0">
+      <div class="card h-100 sidebar-card">
+        <div class="card-body">
+          <h5>Verification Progress</h5>
+
+          <div class="progress-steps">
+
+            <div class="progress-step" [routerLink]="['merchant-information']">
+              <div class="step-number">1</div>
+              <a [routerLink]="['merchant-information']" routerLinkActive="active-step">Merchant Information</a>
+            </div>
+
+            <div class="progress-step" [routerLink]="['business-licence']">
+              <div class="step-number">2</div>
+              <a [routerLink]="['business-licence']" routerLinkActive="active-step">Business Licence</a>
+            </div>
+
+            <div class="progress-step" [routerLink]="['tax-certificate']">
+              <div class="step-number">3</div>
+              <a [routerLink]="['tax-certificate']" routerLinkActive="active-step">Tax Certificate</a>
+            </div>
+
+            <div class="progress-step" [routerLink]="['bank-acount']">
+              <div class="step-number">4</div>
+              <a [routerLink]="['bank-acount']" routerLinkActive="active-step">Bank Account</a>
+            </div>
+
+            <div class="progress-step" [routerLink]="['owner-identity']">
+              <div class="step-number">5</div>
+              <a [routerLink]="['owner-identity']" routerLinkActive="active-step">Owner Identity</a>
+            </div>
+
+            <div class="progress-step"  [routerLink]="['business-consents-agrements']">
+              <div class="step-number">6</div>
+              <a [routerLink]="['business-consents-agrements']" routerLinkActive="active-step">Consents & Agreements</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

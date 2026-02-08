@@ -1,0 +1,52 @@
+<div class="row min-vh-100">
+<form  [formGroup]="idform"(ngSubmit)="handlesubmit(idform)">
+
+<div class="card min-vh-100 me-5 d-flex">
+    <div class="card-body">
+
+        <h5 class="card-title"> ID Documen</h5>
+
+
+        <div class="row g-3 mb-4">
+              <div class="form-group col-md-6 col-sm-12">
+                <label class="label">ID Document Type</label>
+                <select class="form-select" aria-label="Default select example" formControlName="IDDT">
+  <option selected>Select ID Document Type</option>
+  <option *ngFor="let doc of document" [value]="doc.id">{{doc.name}} </option>
+</select>
+<div *ngIf="idform.get('IDDT')?.touched&&idform.get('IDDT')?.invalid">
+    <small *ngIf="idform.get('IDDT')?.errors?.['required']" class="text-danger">ID Document Is Required</small>
+</div >
+              </div>
+              <div class="form-group col-md-6 col-sm-12">
+                <label class="label">ID Document Number</label>
+                <input type="text" class="form-control" placeholder="" formControlName="IDDN">
+                <div *ngIf="idform.get('IDDN')?.touched&&idform.get('IDDN')?.invalid">
+                    <small *ngIf="idform.get('IDDN')?.errors?.['required']" class="text-danger"> ID DOcument Number Is Required</small>
+                </div>
+              </div>
+
+        </div>
+        
+        <div class="row g-3 mb-4">
+            <div class="form-group col-md-6 col-sm-12">
+                <label class="label">ID Document File</label>
+                <input class="form-control" type="file" id="formFileMultiple" multiple>
+            </div>
+
+        </div>
+    </div>
+    <div class="form-action d-flex justify-content-end gap-3 flex-wrap mt-4">
+
+    <button class="btn btn-secondary" type="button" (click)="goback()" >Back</button>
+    <button class="btn  w-md-auto ms-auto" type="submit" [disabled]="idform.invalid">Continue</button>  
+</div>
+</div>
+
+
+</form>
+
+
+</div>
+
+<router-outlet></router-outlet>

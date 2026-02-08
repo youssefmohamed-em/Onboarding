@@ -1,0 +1,50 @@
+<div class="row min-vh-100">
+<form [formGroup]="form" (ngSubmit)="handlesubmit(form)">
+ <div class="card min-vh-100 me-5 d-flex">
+    <div class="card-body">
+            <div class="card-title">
+                <h5>Merchant Information</h5>
+            </div>
+            <div class="row mb-4 g-3">
+ <div class="form-group col-md-6 col-sm-12">
+    <label for="" class="label">Merchant Name</label>
+      <input type="text" class="form-control" placeholder="" aria-label="Username" aria-describedby="basic-addon1" formControlName="Merchant">
+      <div *ngIf="form.get('Merchant')?.touched&&form.get('Merchant')?.invalid">
+        <small *ngIf="form.get('Merchant')?.errors?.['required']" class="text-danger">Merchant Is Reqiured </small>
+
+      </div>
+
+ </div>
+ <div class="form-group col-md-6 col-sm-12">
+    <label class="label">Business Licence Number</label>
+    <input type="text " placeholder="" class="form-control" formControlName="business">
+    <div *ngIf="form.get('business')?.touched&& form.get('business')?.invalid">
+        <small *ngIf="form.get('business')?.errors?.['required']" class="text-danger ">Business Is Reqiured </small>
+    </div>
+ </div>
+
+            </div>
+            <div class="row mb-4 g-3">
+                 <div class="form-group col-md-6 col-sm-12">
+                    <label class="label">Business Type</label>
+                    <select class="form-select" aria-label="Default select example" formControlName="Businesstype">
+                 <option selected>Open this select menu</option>
+                        <option *ngFor="let bus of business" [value]="bus.id">{{bus.name}}</option>
+</select>
+<div *ngIf="form.get('Businesstype')?.touched&&form.get('Businesstype')?.invalid">
+    <small *ngIf="form.get('Businesstype')?.errors?.['required']" class="text-danger"> Enter Your Business Type!</small>
+</div>
+                 </div>
+            </div>
+    </div>
+    <div class="form-action d-flex justify-content-end gap-3 flex-wrap mt-4">
+        <button class="btn  w-md-auto ms-auto" type="submit" >Continue</button>  
+  
+  </div>
+ </div>
+</form>
+<p-toast></p-toast>
+</div>
+
+
+<router-outlet></router-outlet>

@@ -1,0 +1,61 @@
+<div class="row">
+    <form [formGroup]="form" (ngSubmit)="handlesubmit(form)">
+        <div class="card min-vh-100 me-5 d-flex">
+            <div class="card-body">
+                <div class="card-title">
+                    <h5>Owner Identity</h5>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="form-group col-md-6 col-sm-12">
+                        <label for="" class="label"> Owner Name </label>
+                        <input type="text" class="form-control" formControlName="ON">
+                        <div *ngIf="form.get('ON')?.touched&&form.get('ON')?.invalid">
+                            <small *ngIf="form.get('ON')?.errors?.['required']" class="text-danger"> Owner Name Is
+                                Required !!</small>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-6 col-sm-12">
+                        <label for="" class="label"> Owner Date Of Birth</label>
+                        <input type="date" class="form-control" formControlName="ODB">
+                        <div *ngIf="form.get('ODB')?.touched&&form.get('ODB')?.invalid">
+                            <small *ngIf="form.get('ODB')?.errors?.['required']" class="text-danger">Owner Date Of Birth
+                                Is required !!</small>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="form-group col-md-6 col-sm-12">
+                        <label for="" class="label">Owner Nationality</label>
+                        <select class="form-select" aria-label="Default select example" formControlName="ONA">
+                            <option selected>Select Owner Nationality</option>
+                            <option *ngFor="let nat of national"[value]="nat.id" >{{nat.name}}</option>
+                        </select>
+                        <div *ngIf="form.get('ONA')?.touched&&form.get('ONA')?.invalid">
+                            <small *ngIf="form.get('ONA')?.errors?.['required']" class="text-danger">Owner Nationality Is Required !! </small>
+                        </div>
+                    </div>
+                     <div class="form-group col-md-6 col-sm-12">
+                        <label class="label">Owner Id Document</label>
+                         <input type="file" class="form-control" id="inputGroupFile03" aria-describedby="inputGroupFileAddon03" aria-label="Upload" formControlName="OID">
+                         <div *ngIf="form.get('OID')?.touched&&form.get('OID')?.invalid">
+                            <small *ngIf="form.get('OID')?.errors?.['required']" class="text-danger">Owner Id Document Is Required !!</small>
+                         </div>
+                     </div>
+                </div>
+ <div class="form-action d-flex justify-content-end gap-3 flex-wrap mt-4">
+
+    <button class="btn btn-secondary" type="button" (click)="goback()" >Back</button>
+    <button class="btn  w-md-auto ms-auto" type="submit">Continue</button>  
+</div>
+            </div>
+            
+        </div>
+
+    </form>
+
+</div>
+<p-toast></p-toast>
+
+<router-outlet></router-outlet>

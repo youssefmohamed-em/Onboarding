@@ -1,0 +1,31 @@
+<div class="row min-vh-100">
+<form [formGroup]="form" (ngSubmit)="handlesubmit(form)">
+ <div class="card min-vh-75 me-5 d-flex">
+<div class="card-body">
+    <div class="card-title">
+        <h5> Finanical Information</h5>
+        <div class="row mb-4 g-3">
+    <div class="form-group col-md-6 col-sm-12">
+<label for="" class="label">Source Of Funds</label>
+<select class="form-select" aria-label="Default select example">
+  <option selected>Select Source Of Funds </option>
+ <option *ngFor="let sor of source"[value]="sor.id">{{sor.name}}</option>
+</select>
+
+    </div>
+
+        </div>
+    </div>
+</div>
+<div class="form-action d-flex justify-content-end gap-3 flex-wrap mt-4">
+
+    <button class="btn btn-secondary" type="button" (click)="goback()" >Back</button>
+    <button class="btn  w-md-auto ms-auto" type="submit" [disabled]="form.invalid">Continue</button>  
+</div>
+ </div>
+
+</form>
+
+</div>
+
+<router-outlet></router-outlet>
